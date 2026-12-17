@@ -9,20 +9,23 @@ import Button from '../components/Button.astro';
 <Layout title="LNCFC | Home">
   <Navbar />
 
-  <!-- Hero Section -->
-  <div class="relative w-full min-h-[320px] sm:min-h-[400px] lg:min-h-[460px] py-10 flex flex-col items-center justify-center overflow-hidden bg-black font-sans">
-    <img 
-      src="/images/home-hero.webp" 
-      alt="LNCFC Hero Background" 
-      class="absolute inset-0 w-full h-full object-cover object-center z-0 opacity-60 pointer-events-none" 
-    />
+<!-- Hero Section -->
+<div class="relative w-full min-h-[320px] sm:min-h-[400px] lg:min-h-[460px] py-10 flex flex-col items-center justify-center overflow-hidden bg-black font-sans">
+  <video 
+    src="/videos/hero-video1.mp4" 
+    autoplay 
+    loop 
+    muted 
+    playsinline
+    class="absolute inset-0 w-full h-full object-cover object-center z-0 opacity-60 pointer-events-none"
+  ></video>
 
     <main class="relative z-10 px-6 max-w-3xl mx-auto text-center">
       <h1 
         style="color: var(--color-text-white);" 
-        class="animate-float drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)] mb-3 !text-[20px] sm:!text-[24px] md:!text-[30px] lg:!text-[34px] leading-tight font-bold font-headline"
+        class="animate-float drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)] mb-3 !text-[20px] sm:!text-[24px] md:!text-[30px] lg:!text-[40px] leading-tight font-bold font-headline"
       >
-        Tickets for LNCFC 2026 are now Available
+        Light of the North Choral Festival and Competition
       </h1>
       <p 
         style="color: var(--color-text-white);" 
