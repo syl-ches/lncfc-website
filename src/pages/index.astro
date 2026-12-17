@@ -140,6 +140,25 @@ import Button from '../components/Button.astro';
         class="w-full max-w-md sm:max-w-lg lg:max-w-xl h-auto object-contain"
       />
     </div>
+
+    <!-- Sponsor Video (Original Aspect Ratio with extra spacing above) -->
+    <div class="reveal-on-scroll relative w-full max-w-3xl overflow-hidden rounded-xl shadow-lg mt-6 sm:mt-8 lg:mt-10">
+      <video 
+        id="scroll-video-sponsor"
+        src="/videos/bcc-ad.mp4" 
+        loop 
+        muted
+        playsinline
+        class="w-full h-auto block cursor-pointer"
+      ></video>
+      
+      <button 
+        id="mute-btn-sponsor" 
+        class="absolute bottom-4 right-4 bg-black/60 hover:bg-black/80 text-white text-xs px-3 py-1.5 rounded-full backdrop-blur-sm transition-all z-10"
+      >
+        🔊 Unmute
+      </button>
+    </div>
     
   </div>
 </section>
@@ -237,40 +256,44 @@ import Button from '../components/Button.astro';
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    const video = document.getElementById("scroll-video") as HTMLMediaElement;
-    const muteBtn = document.getElementById("mute-btn");
+    const setupScrollVideo = (videoId: string, btnId: string) => {
+      const video = document.getElementById(videoId) as HTMLMediaElement | null;
+      const muteBtn = document.getElementById(btnId);
 
-    if (!video) return;
+      if (!video) return;
 
-    const videoObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            video.play().catch(() => {
-            });
-          } else {
-            video.pause();
-          }
+      const videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      videoObserver.observe(video);
+
+      if (muteBtn) {
+        muteBtn.addEventListener("click", () => {
+          video.muted = !video.muted;
+          muteBtn.textContent = video.muted ? "🔊 Unmute" : "🔇 Mute";
         });
-      },
-      { threshold: 0.5 } 
-    );
-
-    videoObserver.observe(video);
-
-    if (muteBtn) {
-      muteBtn.addEventListener("click", () => {
-        video.muted = !video.muted;
-        muteBtn.textContent = video.muted ? "🔊 Unmute" : "🔇 Mute";
-      });
-    }
-
-    video.addEventListener("click", () => {
-      if (video.paused) {
-        video.play();
-      } else {
-        video.pause();
       }
-    });
+
+      video.addEventListener("click", () => {
+        if (video.paused) {
+          video.play();
+        } else {
+          video.pause();
+        }
+      });
+    };
+
+    setupScrollVideo("scroll-video", "mute-btn");
+    setupScrollVideo("scroll-video-sponsor", "mute-btn-sponsor");
   });
 </script>
